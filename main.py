@@ -4,6 +4,7 @@ import pandas as pd
 from tabulate import tabulate 
 import slow_solution_apriori
 import slow_solution_fpgrowth
+import eclat_155921
 
 def benchmark_solution(solution_module, name, iterations=5, support=0.03, confidence=0.5):
     print(f"Rozpoczynam testy dla: {name}...")
@@ -54,6 +55,13 @@ def run_comparison():
         results.append(fpgrowth_stats)
     except Exception as e:
         print(f"Błąd podczas testu FP-Growth: {e}")
+
+    # Test Eclat
+    try:
+        eclat155921_stats = benchmark_solution(eclat_155921, "Eclat 155921", ITERATIONS, MIN_SUPPORT, MIN_CONFIDENCE)
+        results.append(eclat155921_stats)
+    except Exception as e:
+        print(f"Błąd podczas testu 155921: {e}")
 
     # Wyświetlenie wyników
     print("\n" + "="*60)
