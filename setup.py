@@ -11,6 +11,13 @@ ext_modules = [
         language="c++",
         extra_compile_args=["/O2", "/std:c++17"]
     ),
+    Extension(
+        "eclat_155921_parallel_execute",
+        ["eclat_155921_parallel.cpp"],
+        include_dirs=[pybind11.get_include()],
+        language="c++",
+        extra_compile_args=["/O2", "/std:c++17", "/openmp"]
+    ),
 ]
 
 setup(

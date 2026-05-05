@@ -5,6 +5,7 @@ from tabulate import tabulate
 import slow_solution_apriori
 import slow_solution_fpgrowth
 import eclat_155921
+import eclat_155921_parallel
 
 def benchmark_solution(solution_module, name, iterations=5, support=0.03, confidence=0.5):
     print(f"Rozpoczynam testy dla: {name}...")
@@ -34,7 +35,7 @@ def run_comparison():
     ITERATIONS = config.test_iters
 
     print("="*50)
-    print(f"BENCHMARK: Apriori vs FP-Growth (n={ITERATIONS})")
+    print(f"BENCHMARK: Apriori vs FP-Growth vs Eclat vs Eclat (Parallel) (n={ITERATIONS})")
     print(f"Parametry: Support={MIN_SUPPORT}, Confidence={MIN_CONFIDENCE}")
     print("="*50)
 
@@ -62,6 +63,13 @@ def run_comparison():
         results.append(eclat155921_stats)
     except Exception as e:
         print(f"Błąd podczas testu 155921: {e}")
+
+    # Test Eclat - parallel
+    try:
+        eclat155921_stats = benchmark_solution(eclat_155921_parallel, "Eclat 155921 (Parallel)", ITERATIONS, MIN_SUPPORT, MIN_CONFIDENCE)
+        results.append(eclat155921_stats)
+    except Exception as e:
+        print(f"Błąd podczas testu 155921 (Parallel): {e}")
 
     # Wyświetlenie wyników
     print("\n" + "="*60)
